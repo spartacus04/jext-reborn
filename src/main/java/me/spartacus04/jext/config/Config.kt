@@ -178,12 +178,12 @@ data class Config(
     @ConfigField(
         "Web interface password",
         "The password required to access the web interface api.",
-        "\"\""
+        "supersecretpassword"
     )
     @SerializedName("web-interface-password")
     var WEB_INTERFACE_PASSWORD : String = "",
 ) : JextFileBind("config.json", Config::class.java, INSTANCE) {
     @Suppress("unused")
-    @SerializedName("\$schema")
+    @SerializedName($$"$schema")
     private val schema = "https://raw.githubusercontent.com/spartacus04/jext-reborn/master/schemas/config.json"
 }

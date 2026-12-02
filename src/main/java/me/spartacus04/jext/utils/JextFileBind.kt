@@ -1,6 +1,8 @@
 package me.spartacus04.jext.utils
 
+import com.google.gson.annotations.SerializedName
 import me.spartacus04.colosseum.ColosseumPlugin
+import me.spartacus04.jext.config.ConfigField
 
 /**
  * @suppress
@@ -56,7 +58,24 @@ open class JextFileBind(@Transient private val filePath: String, @Transient priv
      * Saves the class to the file.
      */
     fun save() {
-        val text = plugin.gson.toJson(this)
+        var text = plugin.gson.toJson(this)
+
+        clazz.declaredFields.forEach { field ->
+            field.isAccessible = true
+
+            if(!field.isAnnotationPresent(ConfigField::class.java)) return@forEach
+
+            val configField = field.getAnnotation(ConfigField::class.java)
+            val serializedName = field.getAnnotation(SerializedName::class.java)?.value ?: field.name
+            val propertyPattern = Regex("(?m)^([ \\t]*)\"${Regex.escape(serializedName)}\"[ \\t]*:")
+            val match = propertyPattern.find(text) ?: return@forEach
+            val indentation = match.groupValues[1]
+
+            text = text.replaceRange(
+                match.range,
+                "$indentation// ${configField.description} (Default value: ${configField.defaultValue})\n$indentation\"$serializedName\":"
+            )
+        }
 
         plugin.dataFolder.resolve(filePath).writeText(text)
     }
