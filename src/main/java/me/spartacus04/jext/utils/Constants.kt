@@ -3,6 +3,9 @@ package me.spartacus04.jext.utils
 import me.spartacus04.jext.Jext.Companion.INSTANCE
 import org.bukkit.Material
 import org.bukkit.Sound
+import org.bukkit.block.Biome
+import org.bukkit.entity.minecart.StorageMinecart
+import org.bukkit.inventory.InventoryHolder
 import org.bukkit.inventory.ItemStack
 import org.bukkit.loot.LootTables
 
@@ -22,9 +25,10 @@ object Constants {
      *
      * @property chance The chance
      * @property stack The itemstack
+     * @property customCheck A custom check to determine if the itemstack should be given
      * @constructor Creates a ChanceStack
      */
-    data class ChanceStack(val chance: Int, val stack: ItemStack)
+    data class ChanceStack(val chance: Int, val stack: ItemStack, val customCheck: ((InventoryHolder) -> Boolean)? = null)
 
     val SOUND_MAP = HashMap<Material, SoundData>()
 
@@ -129,7 +133,14 @@ object Constants {
             SOUND_MAP[Material.MUSIC_DISC_BOUNCE] = SoundData(Sound.MUSIC_DISC_BOUNCE, 236)
             
             DEFAULT_DISCS_LOOT_TABLE[LootTables.ABANDONED_MINESHAFT.key.key] = arrayListOf(
-                ChanceStack(421, ItemStack(Material.MUSIC_DISC_BOUNCE)),
+                ChanceStack(
+                    421, 
+                    ItemStack(Material.MUSIC_DISC_BOUNCE),
+                ) {
+                    val cart = it as? StorageMinecart ?: return@ChanceStack false
+                    
+                    cart.location.block.biome == Biome.SULFUR_CAVES
+                },
             )
         }
         
