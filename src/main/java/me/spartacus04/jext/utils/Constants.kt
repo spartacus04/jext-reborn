@@ -127,6 +127,18 @@ object Constants {
         
         if(INSTANCE.serverVersion >= "26.2") {
             SOUND_MAP[Material.MUSIC_DISC_BOUNCE] = SoundData(Sound.MUSIC_DISC_BOUNCE, 236)
+            
+            DEFAULT_DISCS_LOOT_TABLE[LootTables.ABANDONED_MINESHAFT.key.key] = arrayListOf(
+                ChanceStack(421, ItemStack(Material.MUSIC_DISC_BOUNCE)),
+            )
+        }
+        
+        if(INSTANCE.serverVersion >= "26.4") {
+            SOUND_MAP[Material.MUSIC_DISC_FLURRY] = SoundData(Sound.MUSIC_DISC_FLURRY, 155)
+            
+            DEFAULT_DISCS_LOOT_TABLE[LootTables.IGLOO_CHEST.key.key] = arrayListOf(
+                ChanceStack(300, ItemStack(Material.MUSIC_DISC_FLURRY)),
+            )
         }
     }
 
