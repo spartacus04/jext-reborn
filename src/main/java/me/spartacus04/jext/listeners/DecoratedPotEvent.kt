@@ -73,12 +73,12 @@ internal class DecoratedPotEvent(val plugin: Jext) : ColosseumListener(plugin) {
         if(random >= lootTableItems) {
             var remainingChance = random - lootTableItems
 
-            for(item in items) {
-                remainingChance -= item.chance
+            for((chance, stack) in items) {
+                remainingChance -= chance
 
                 if(remainingChance < 0) {
                     val decoratedPot = block.state as DecoratedPot
-                    decoratedPot.inventory.item = item.stack.apply {
+                    decoratedPot.inventory.item = stack.apply {
                         if(this.type.isRecordFragment) {
                             this.amount = if(plugin.config.DISC_LIMIT.containsKey(lootTable)) plugin.config.DISC_LIMIT[lootTable]!!
                             else if(plugin.config.DISC_LIMIT.containsKey("chests/*")) plugin.config.DISC_LIMIT["chests/*"]!!
