@@ -20,13 +20,20 @@ import org.bukkit.event.player.PlayerInteractEntityEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.vehicle.VehicleDestroyEvent
 import org.bukkit.inventory.Inventory
+import org.bukkit.inventory.InventoryHolder
 import org.bukkit.inventory.ItemStack
 import org.bukkit.loot.LootTables
 import org.bukkit.loot.Lootable
 import kotlin.random.Random
 
 internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
-
+    private fun filterChanceStacks(chanceStacks: ArrayList<ChanceStack>, holder: InventoryHolder): ArrayList<ChanceStack> {
+        return chanceStacks.filter { chanceStack ->
+            chanceStack.customCheck?.invoke(holder) ?: true
+        } as ArrayList<ChanceStack>
+    }
+    
+    
     /**
      * The function generates items in an inventory based on certain conditions and probabilities.
      *
@@ -36,12 +43,16 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
      * used to determine the maximum amount of discs and fragments that can be generated for that specific inventory. The
      * `key` is used to look up values in the `CONFIG.DISC_LIMIT` and `CONFIG.FRAGMENT_LIMIT` maps.
      */
-    private fun generateItems(inventory: Inventory, key: String) {
+    private fun generateItems(inventoryHolder: InventoryHolder, key: String) {
+        val inventory = inventoryHolder.inventory
+        
         val discsMap = DEFAULT_DISCS_LOOT_TABLE
             .mapValues { (_, entries) -> ArrayList(entries) }
+            .mapValues { (_, entries) -> filterChanceStacks(entries, inventoryHolder) }
             .toMutableMap()
         val discFragmentMap = DEFAULT_FRAGMENTS_LOOT_TABLE
             .mapValues { (_, entries) -> ArrayList(entries) }
+            .mapValues { (_, entries) -> filterChanceStacks(entries, inventoryHolder) }
             .toMutableMap()
 
         plugin.discs.forEach {
@@ -63,7 +74,7 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
                 }
             }
         }
-
+        
         if(discsMap.containsKey(key)) {
             if(inventory.any { it != null && it.type.isRecord }) {
                 inventory.storageContents = inventory.storageContents.map { itemstack ->
@@ -178,7 +189,7 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
     fun onChestOpen(e : PlayerInteractEvent) {
         if(e.action != Action.RIGHT_CLICK_BLOCK || e.clickedBlock?.let { isLootable(it) } == false) return
 
-        val inventory = (e.clickedBlock!!.state as Container).inventory
+        val container = e.clickedBlock!!.state as Container
         val key = (e.clickedBlock!!.state as Lootable).lootTable?.key?.key ?: return
 
         // Awards the War Pigs advancement when necessary
@@ -203,7 +214,7 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
             }
         }
 
-        generateItems(inventory, key)
+        generateItems(container, key)
     }
 
     /**
@@ -218,20 +229,20 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
     fun onChestBreak(e : BlockBreakEvent) {
         if(!isLootable(e.block)) return
 
-        val inventory = (e.block.state as Container).inventory
+        val container = e.block.state as Container
         val key = (e.block.state as Lootable).lootTable?.key?.key ?: return
 
-        generateItems(inventory, key)
+        generateItems(container, key)
     }
 
     @EventHandler(ignoreCancelled = true)
     fun onChestExplode(e : BlockExplodeEvent) {
         if(!isLootable(e.block)) return
 
-        val inventory = (e.block.state as Container).inventory
+        val container = e.block.state as Container
         val key = (e.block.state as Lootable).lootTable?.key?.key ?: return
 
-        generateItems(inventory, key)
+        generateItems(container, key)
     }
 
     private fun isLootable(block: Block) = block.type == Material.CHEST || block.type == Material.BARREL
@@ -250,7 +261,7 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
         val minecart = e.rightClicked as StorageMinecart
         val key = minecart.lootTable?.key?.key ?: return
 
-        generateItems(minecart.inventory, key)
+        generateItems(minecart, key)
     }
 
     /**
@@ -267,6 +278,6 @@ internal class ChestOpenEvent(val plugin: Jext) : ColosseumListener(plugin) {
         val minecart = e.vehicle as StorageMinecart
         val key = minecart.lootTable?.key?.key ?: return
 
-        generateItems(minecart.inventory, key)
+        generateItems(minecart, key)
     }
 }
