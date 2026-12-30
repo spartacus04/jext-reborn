@@ -38,7 +38,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           java-version: 25
-          distribution: adopt
+          distribution: temurin
 
       - name: Cache Gradle dependencies
         if: steps.docscache.outputs.cache-hit != 'true'
@@ -82,7 +82,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           java-version: 25
-          distribution: adopt
+          distribution: temurin
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v6
