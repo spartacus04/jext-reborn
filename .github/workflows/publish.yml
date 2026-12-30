@@ -16,6 +16,7 @@ jobs:
         with:
           java-version: 25
           distribution: temurin
+          java-package: jdk+jmods
 
       - name: Cache Gradle dependencies
         uses: actions/cache@v6
