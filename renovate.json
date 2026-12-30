@@ -2,16 +2,10 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "baseBranchPatterns": ["master"],
+  "automerge": true,
+  "platformAutomerge": true,
+  "ignoreTests": false,
   "packageRules": [
-    {
-      "description": "Manage Gradle on master and automerge once every CI check has passed",
-      "matchBaseBranches": ["master"],
-      "matchManagers": ["gradle", "gradle-wrapper"],
-      "enabled": true,
-      "automerge": true,
-      "platformAutomerge": false,
-      "ignoreTests": false
-    },
     {
       "description": "WorldGuard is kept on its pinned version, mirroring the old Dependabot config",
       "matchManagers": ["gradle"],
