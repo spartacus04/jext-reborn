@@ -22,7 +22,7 @@ jobs:
       # Stable docs only change when a new release is published, so cache them by tag.
       - name: Cache stable docs
         id: docscache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/dokka/html
           key: stable-docs-${{ env.releasetag }}
@@ -42,7 +42,7 @@ jobs:
 
       - name: Cache Gradle dependencies
         if: steps.docscache.outputs.cache-hit != 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/caches
           key: ${{ runner.OS }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
@@ -85,7 +85,7 @@ jobs:
           distribution: adopt
 
       - name: Cache Gradle dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.gradle/caches
           key: ${{ runner.OS }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
