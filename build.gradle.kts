@@ -125,11 +125,13 @@ tasks.register<ProGuardTask>("proguardJar") {
         if (jmods.exists()) {
             libraryjars(fileTree(jmods).matching { include("**/*.jmod") })
         } else {
-            throw GradleException(
-                "No rt.jar or jmods found in $javaHome. " +
-                    "On Java 24+, Temurin no longer bundles jmods by default; " +
-                    "install the JDK with jmods (e.g. java-package: jdk+jmods in actions/setup-java)."
-            )
+            doFirst {
+                throw GradleException(
+                    "No rt.jar or jmods found in $javaHome. " +
+                        "On Java 24+, Temurin no longer bundles jmods by default; " +
+                        "install the JDK with jmods (e.g. java-package: jdk+jmods in actions/setup-java)."
+                )
+            }
         }
     }
 
