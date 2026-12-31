@@ -28,7 +28,20 @@ import me.spartacus04.jext.language.DefaultMessages.DOCUMENTATION_LINK
 import me.spartacus04.jext.language.DefaultMessages.ENABLED_MESSAGE
 import me.spartacus04.jext.language.DefaultMessages.NO_DISCS_FOUND
 import me.spartacus04.jext.language.DefaultMessages.UPDATE_LINK
-import me.spartacus04.jext.listeners.ListenerRegistrant
+import me.spartacus04.jext.listeners.BlockBrushEvent
+import me.spartacus04.jext.listeners.ChestOpenEvent
+import me.spartacus04.jext.listeners.CrafterCraftDiscEvent
+import me.spartacus04.jext.listeners.CreeperDeathEvent
+import me.spartacus04.jext.listeners.DecoratedPotEvent
+import me.spartacus04.jext.listeners.DiscUpdateEvent
+import me.spartacus04.jext.listeners.InventoryMoveItemEvent
+import me.spartacus04.jext.listeners.JukeboxClickEvent
+import me.spartacus04.jext.listeners.PlayerJoinEvent
+import me.spartacus04.jext.listeners.PrepareCraftingEvent
+import me.spartacus04.jext.listeners.RecordPacketEvent
+import me.spartacus04.jext.listeners.ResourceStatusEvent
+import me.spartacus04.jext.listeners.TrialSpawnerDispenseEvent
+import me.spartacus04.jext.listeners.VaultDispenseEvent
 import me.spartacus04.jext.utils.BaseUrl
 import me.spartacus04.jext.utils.generateSecurePassword
 import me.spartacus04.jext.webapi.JextWebServer
@@ -96,7 +109,22 @@ class Jext : ColosseumPlugin() {
             }
         }
 
-        ListenerRegistrant.registerListeners(this)
+        registerListeners(
+            RecordPacketEvent::class.java,
+            ChestOpenEvent::class.java,
+            CreeperDeathEvent::class.java,
+            DiscUpdateEvent::class.java,
+            JukeboxClickEvent::class.java,
+            PlayerJoinEvent::class.java,
+            ResourceStatusEvent::class.java,
+            PrepareCraftingEvent::class.java,
+            InventoryMoveItemEvent::class.java,
+            BlockBrushEvent::class.java,
+            DecoratedPotEvent::class.java,
+            CrafterCraftDiscEvent::class.java,
+            VaultDispenseEvent::class.java,
+            TrialSpawnerDispenseEvent::class.java,
+        )
 
         registerCommands {
             addCommands(
