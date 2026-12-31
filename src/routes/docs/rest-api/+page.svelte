@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { undo } from '$lib/assets';
+	import DocsArticle from '$lib/components/docs/DocsArticle.svelte';
 	import TabbedJsonBlock from '$lib/components/docs/TabbedJsonBlock.svelte';
 	import hljs from 'highlight.js/lib/core';
 	import json from 'highlight.js/lib/languages/json';
@@ -12,155 +12,148 @@
 	});
 </script>
 
-<div class="flex h-full flex-col w-full">
-	<div class="flex flex-row bg-surface-background w-full py-4 px-4">
-		<a href="../">
-			<img src={undo} alt="back" class="h-4 w-4 mr-2" />
-		</a>
-		<b class="text-white text-xs uppercase">REST API</b>
-	</div>
-	<div class="p-4 flex-col flex text-white overflow-y-auto w-full">
-		<h1 class="text-4xl mb-4">REST Api</h1>
+<DocsArticle title="REST API">
+	<h1 class="text-4xl mb-4">REST Api</h1>
 
-		<p>
-			The REST API is used to interact with the JEXT plugin. It is used to upload discs, apply
-			resourcepacks and more remotely. The API is secured with a bearer token that you can get by
-			connecting to the server.
-		</p>
+	<p>
+		The REST API is used to interact with the JEXT plugin. It is used to upload discs, apply
+		resourcepacks and more remotely. The API is secured with a bearer token that you can get by
+		connecting to the server.
+	</p>
 
-		<p>
-			Bearer tokens expire after 12 hours, after that you'll have to connect again. When using
-			the API from the browser, requests are only allowed from the official web UI
-			(<code>https://spartacus04.github.io</code>) and from <code>localhost</code> addresses;
-			non-browser integrations are not affected.
-		</p>
+	<p>
+		Bearer tokens expire after 12 hours, after that you'll have to connect again. When using the API
+		from the browser, requests are only allowed from the official web UI (<code
+			>https://spartacus04.github.io</code
+		>) and from <code>localhost</code> addresses; non-browser integrations are not affected.
+	</p>
 
-		<p>Here is a list of all available endpoints:</p>
+	<p>Here is a list of all available endpoints:</p>
 
-		<h3 class="text-2xl mt-4">Auth:</h3>
+	<h3 class="text-2xl mt-4">Auth:</h3>
 
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-red-500">POST</b> /connect/</h4>
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-red-500">POST</b> /connect/</h4>
 
-			<blockquote class="blockquote">
-				Connects to the JEXT server, the returned bearer token is valid for 12 hours
-			</blockquote>
+		<blockquote class="blockquote">
+			Connects to the JEXT server, the returned bearer token is valid for 12 hours
+		</blockquote>
 
-			<h5 class="text-xl mt 4">Request</h5>
+		<h5 class="text-xl mt 4">Request</h5>
 
-			<p>Body:</p>
+		<p>Body:</p>
 
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>SuperSecretJextPassword</p>
-			</div>
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>SuperSecretJextPassword</p>
+		</div>
 
-			<h5 class="text-xl mt-4">Response</h5>
+		<h5 class="text-xl mt-4">Response</h5>
 
-			<TabbedJsonBlock
-				tabs={['200', '401', '429']}
-				tabsContents={[
-					`
+		<TabbedJsonBlock
+			tabs={['200', '401', '429']}
+			tabsContents={[
+				`
 TheSuperSecretJextBearerToken
                     `,
-					`
+				`
 401 Unauthorized
                     `,
-					`
+				`
 429 Too Many Requests
 Retry-After: 600
                     `
-				]}
-			/>
+			]}
+		/>
 
-			<p class="mt-2 text-sm">
-				Returns <code>429 Too Many Requests</code> after 5 failed login attempts from the same
-				address within a 10 minutes window, follow the <code>Retry-After</code> header before
-				retrying. The request body must not exceed 4096 bytes.
-			</p>
+		<p class="mt-2 text-sm">
+			Returns <code>429 Too Many Requests</code> after 5 failed login attempts from the same address
+			within a 10 minutes window, follow the <code>Retry-After</code> header before retrying. The request
+			body must not exceed 4096 bytes.
+		</p>
+	</div>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-red-500">POST</b> /disconnect/</h4>
+
+		<blockquote class="blockquote">Disconnects from the JEXT server</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
 		</div>
 
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-red-500">POST</b> /disconnect/</h4>
+		<h5 class="text-xl mt 4">Response</h5>
 
-			<blockquote class="blockquote">Disconnects from the JEXT server</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
-			</div>
-
-			<h5 class="text-xl mt 4">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['204', '401']}
-				tabsContents={[
-					`
+		<TabbedJsonBlock
+			tabs={['204', '401']}
+			tabsContents={[
+				`
 (empty)
                     `,
-					`
+				`
 401 Unauthorized
                     `
-				]}
-			/>
+			]}
+		/>
+	</div>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-blue-500">GET</b> /health/</h4>
+
+		<blockquote class="blockquote">
+			Checks the health of the JEXT server, if a bearer token is set it'll 401 when it's not
+			registered
+		</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken (optional)</p>
 		</div>
 
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-blue-500">GET</b> /health/</h4>
+		<h5 class="text-xl mt 4">Response</h5>
 
-			<blockquote class="blockquote">
-				Checks the health of the JEXT server, if a bearer token is set it'll 401 when it's not
-				registered
-			</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken (optional)</p>
-			</div>
-
-			<h5 class="text-xl mt 4">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['204', '401']}
-				tabsContents={[
-					`
+		<TabbedJsonBlock
+			tabs={['204', '401']}
+			tabsContents={[
+				`
 (empty)
                     `,
-					`
+				`
 401 Unauthorized
                     `
-				]}
-			/>
+			]}
+		/>
+	</div>
+
+	<h3 class="text-2xl mt-4">Config:</h3>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-blue-500">GET</b> /config/read/</h4>
+
+		<blockquote class="blockquote">
+			Reads the current config, including key, description, value, default value and displayname
+		</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken (optional)</p>
 		</div>
 
-		<h3 class="text-2xl mt-4">Config:</h3>
+		<h5 class="text-xl mt 4">Response</h5>
 
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-blue-500">GET</b> /config/read/</h4>
-
-			<blockquote class="blockquote">
-				Reads the current config, including key, description, value, default value and displayname
-			</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken (optional)</p>
-			</div>
-
-			<h5 class="text-xl mt 4">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['200', '401']}
-				tabsContents={[
-					`
+		<TabbedJsonBlock
+			tabs={['200', '401']}
+			tabsContents={[
+				`
 [
     {
         "name": "Language mode",
@@ -180,196 +173,195 @@ Retry-After: 600
     ...
 ]
                     `,
-					`
+				`
 401 Unauthorized
                     `
-				]}
-			/>
+			]}
+		/>
+	</div>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-red-500">POST</b> /config/apply/</h4>
+
+		<blockquote class="blockquote">
+			Applies a new config using the config.json file, it'll 400 when not valid and 413 when request
+			bodies are bigger than 1 MB
+		</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
 		</div>
 
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-red-500">POST</b> /config/apply/</h4>
+		<p>Body:</p>
 
-			<blockquote class="blockquote">
-				Applies a new config using the config.json file, it'll 400 when not valid and 413 when
-				request bodies are bigger than 1 MB
-			</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
-			</div>
-
-			<p>Body:</p>
-
-			<pre class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia"><code
-					class="language-json text-[#b5cea8]"
-					>{`{
+		<pre class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia"><code
+				class="language-json text-[#b5cea8]"
+				>{`{
     "lang": "auto",
     "jukebox-gui-size": 64,
     ...
 }`}</code
-				></pre>
+			></pre>
 
-			<h5 class="text-xl mt 4">Response</h5>
+		<h5 class="text-xl mt 4">Response</h5>
 
-			<TabbedJsonBlock
-				tabs={['204', '401', '400', '413']}
-				tabsContents={[
-					`
+		<TabbedJsonBlock
+			tabs={['204', '401', '400', '413']}
+			tabsContents={[
+				`
 (empty)
                     `,
-					`
+				`
 401 Unauthorized
                     `,
-					`
+				`
 (empty)
                     `,
-					`
+				`
 413 Payload Too Large
                     `
-				]}
-			/>
-		</div>
-
-		<h3 class="text-2xl mt-4">Discs:</h3>
-
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-blue-500">GET</b> /discs/read/</h4>
-
-			<blockquote class="blockquote">Reads the current resourcepack</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
-			</div>
-
-			<h5 class="text-xl mt 4">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['200', '404', '401']}
-				tabsContents={[
-					`
-(resource pack binary data)
-                    `,
-					`
-(empty)
-                    `,
-					`
-401 Unauthorized
-                    `
-				]}
-			/>
-		</div>
-
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-red-500">POST</b> /discs/apply/</h4>
-
-			<blockquote class="blockquote">
-				Applies a new resourcepack using the resource-pack.zip file, request bodies bigger than
-				100 MB are rejected
-			</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
-			</div>
-
-			<p>Body:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>(resource pack binary data)</p>
-			</div>
-
-			<h5 class="text-xl mt 4">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['204', '401', '413']}
-				tabsContents={[
-					`
-(empty)
-                    `,
-					`
-401 Unauthorized
-                    `,
-					`
-413 Payload Too Large
-                    `
-				]}
-			/>
-		</div>
-
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-red-500">POST</b> /discs/applygeyser/</h4>
-
-			<blockquote class="blockquote">
-				When Geyser-Spigot is installed, it'll apply the resourcepack to Geyser players, request
-				bodies bigger than 100 MB are rejected
-			</blockquote>
-
-			<h5 class="text-xl mt-4">Request</h5>
-
-			<p>Headers:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
-			</div>
-
-			<p>Body:</p>
-
-			<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-				<p>(resource pack binary data)</p>
-			</div>
-
-			<h5 class="text-xl mt 4">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['204', '401', '413']}
-				tabsContents={[
-					`
-(empty)
-                    `,
-					`
-401 Unauthorized
-                    `,
-					`
-413 Payload Too Large
-                    `
-				]}
-			/>
-		</div>
-
-		<p>
-			There's also a <code>/resource-pack.zip</code> endpoint that returns the current resourcepack
-		</p>
-
-		<div class="p-5 bg-surface-500 rounded-lg mt-3">
-			<h4 class="text-2xl"><b class="text-blue-500">GET</b> /resource-pack.zip</h4>
-
-			<blockquote class="blockquote">Returns the current resourcepack</blockquote>
-
-			<h5 class="text-xl">Response</h5>
-
-			<TabbedJsonBlock
-				tabs={['200', '404']}
-				tabsContents={[
-					`
-(resource pack binary data)
-                    `,
-					`
-(empty)
-                    `
-				]}
-			/>
-		</div>
+			]}
+		/>
 	</div>
-</div>
+
+	<h3 class="text-2xl mt-4">Discs:</h3>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-blue-500">GET</b> /discs/read/</h4>
+
+		<blockquote class="blockquote">Reads the current resourcepack</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
+		</div>
+
+		<h5 class="text-xl mt 4">Response</h5>
+
+		<TabbedJsonBlock
+			tabs={['200', '404', '401']}
+			tabsContents={[
+				`
+(resource pack binary data)
+                    `,
+				`
+(empty)
+                    `,
+				`
+401 Unauthorized
+                    `
+			]}
+		/>
+	</div>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-red-500">POST</b> /discs/apply/</h4>
+
+		<blockquote class="blockquote">
+			Applies a new resourcepack using the resource-pack.zip file, request bodies bigger than 100 MB
+			are rejected
+		</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
+		</div>
+
+		<p>Body:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>(resource pack binary data)</p>
+		</div>
+
+		<h5 class="text-xl mt 4">Response</h5>
+
+		<TabbedJsonBlock
+			tabs={['204', '401', '413']}
+			tabsContents={[
+				`
+(empty)
+                    `,
+				`
+401 Unauthorized
+                    `,
+				`
+413 Payload Too Large
+                    `
+			]}
+		/>
+	</div>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-red-500">POST</b> /discs/applygeyser/</h4>
+
+		<blockquote class="blockquote">
+			When Geyser-Spigot is installed, it'll apply the resourcepack to Geyser players, request
+			bodies bigger than 100 MB are rejected
+		</blockquote>
+
+		<h5 class="text-xl mt-4">Request</h5>
+
+		<p>Headers:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>Authorization: Bearer TheSuperSecretJextBearerToken</p>
+		</div>
+
+		<p>Body:</p>
+
+		<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
+			<p>(resource pack binary data)</p>
+		</div>
+
+		<h5 class="text-xl mt 4">Response</h5>
+
+		<TabbedJsonBlock
+			tabs={['204', '401', '413']}
+			tabsContents={[
+				`
+(empty)
+                    `,
+				`
+401 Unauthorized
+                    `,
+				`
+413 Payload Too Large
+                    `
+			]}
+		/>
+	</div>
+
+	<p>
+		There's also a <code>/resource-pack.zip</code> endpoint that returns the current resourcepack
+	</p>
+
+	<div class="p-5 bg-surface-500 rounded-lg mt-3">
+		<h4 class="text-2xl"><b class="text-blue-500">GET</b> /resource-pack.zip</h4>
+
+		<blockquote class="blockquote">Returns the current resourcepack</blockquote>
+
+		<h5 class="text-xl">Response</h5>
+
+		<TabbedJsonBlock
+			tabs={['200', '404']}
+			tabsContents={[
+				`
+(resource pack binary data)
+                    `,
+				`
+(empty)
+                    `
+			]}
+		/>
+	</div>
+</DocsArticle>
