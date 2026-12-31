@@ -94,7 +94,7 @@
 
 	<!-- blue thing saying that modrinth supports developers without accordion -->
 
-	<div class="bg-cyan-500 rounded-lg p-4 mb-4">
+	<div class="docs-callout docs-callout-info">
 		<div class="flex gap-4 items-start">
 			<img src={hand_helping} alt="warning" />
 			<div id="popup">
@@ -107,11 +107,11 @@
 
 	<!-- popup for protocollib version not supported -->
 
-	<div class="bg-orange-900 rounded-lg p-4 mb-4">
+	<div class="docs-callout docs-callout-warning">
 		<div class="flex gap-4 items-start">
 			<img src={warning} alt="warning" />
 			<div id="popup">
-				Versions of JEXT Reborn before 2.1.10 require ProtocolLib instead of Packetevents. You can
+				Versions of JEXT Reborn before 2.1.10 require ProtocolLib instead of PacketEvents. You can
 				find the latest version of ProtocolLib on any of these sources:
 
 				<div
@@ -149,7 +149,7 @@
 					</a>
 				</div>
 
-				Sometimes protocollib gets updated for later versions but the actual update doesn't get
+				Sometimes ProtocolLib gets updated for later versions but the actual update doesn't get
 				published until later dates. You can download these updated versions from the latest
 				successful compilation on their Jenkins CI (<a
 					href="https://ci.dmulloy2.net/job/ProtocolLib/"
@@ -165,12 +165,10 @@
 		this message in the server output:
 	</p>
 
-	<blockquote class="bg-black p-2 flex font-cascadia my-4">
-		[
-		<p class="text-mc-light-green">JEXT</p>
-		]&#160
-		<p class="text-mc-light-green">Enabled Jukebox Extended Reborn, Do Re Mi!</p>
-	</blockquote>
+	<pre class="docs-pre"><code
+			><span class="text-mc-light-green">[JEXT]</span
+			> Enabled Jukebox Extended Reborn, Do Re Mi!</code
+		></pre>
 
 	<p>
 		The plugin should work on every Spigot-flavoured server (Spigot, Paper, Purpur, Folia & more).
@@ -189,7 +187,7 @@
 
 	<!-- popup that tells that you can use the desktop app green -->
 
-	<div class="bg-green-900 rounded-lg p-4 mt-4">
+	<div class="docs-callout docs-callout-tip">
 		<div class="flex gap-4 items-start">
 			<img src={flame} alt="warning" />
 			<div id="popup">
@@ -209,47 +207,55 @@
 		The WebUI is the easiest way to add custom discs to the plugin, you can access it <a
 			href={base}
 			class="text-blue-400">here</a
-		>. You can add discs by pressing the big + button in the "discs" tab, and uploading either a
-		audio, nbs or resource pack file. The WebUI will handle the rest. You can then edit and
-		customize each disc to your liking. You can also customize the generated resourcepack in the
-		"Resource pack manager", it allows to merge and configure other resource packs with the
-		generated one! After finishing your configuration you can click on the "Generate" button, and
-		you can download your resource packs!
+		>. You can add discs by pressing the big + button in the "discs" tab and uploading audio files,
+		<code>.nbs</code>
+		files, an existing JEXT resource pack (<code>.zip</code>), or a saved project file (<code
+			>.json</code
+		>). The WebUI will handle the rest. You can then edit and customize each disc to your liking.
+		You can also customize the generated resource pack in the "Resource pack manager", which lets
+		you merge and configure other resource packs with the generated one. After finishing your
+		configuration, click the "Generate" button to download your resource packs.
 	</p>
 
 	<!-- popup that shows an alternative to the webui: altought not recomended -->
 
-	<div class="bg-orange-900 rounded-lg p-4 my-4">
+	<div class="docs-callout docs-callout-warning">
 		<div class="flex gap-4 items-start">
 			<img src={warning} alt="warning" />
 			<div id="popup">
-				Altought it's not recommended you can also add custom discs manually by using a jext.json
-				file inside a resource pack, you can check out the <a
-					href="{base}/docs/manual-setup"
-					class="text-blue-400">resourcepack documentation</a
-				> for more information on how to manage discs.
+				Although it's not recommended, you can also add custom discs manually using a
+				<code>jext.json</code> file (and optionally <code>jext.nbs.json</code>) at the root of a
+				resource pack. Check out the
+				<a href="{base}/docs/manual-setup" class="text-blue-400"
+					>manual resource pack documentation</a
+				> for more information on how to build the pack.
 			</div>
 		</div>
 	</div>
 
 	<p>
-		To apply the new resource pack you can add it to your <code>server.properties</code> file
-		normally, the plugin will parse and download it automatically. You can also use the built-in
-		resource pack host by enabling it in the config and moving the java resource pack to
-		<code>JukeboxExtendedReborn/resource-pack.zip</code>.
+		To apply the new Java resource pack, upload it somewhere and set <code>resource-pack=</code>
+		in <code>server.properties</code> (or set <code>resource-pack-url</code> in the plugin config).
+		The plugin will download the pack and read its <code>jext.json</code> and
+		<code>jext.nbs.json</code> metadata automatically. Alternatively, enable the built-in resource
+		pack host (<code>enable-resource-pack-host</code>) and place the Java resource pack at
+		<code>plugins/JukeboxExtendedReborn/resource-pack.zip</code>; the plugin will then serve and
+		automatically send it to players.
 	</p>
 
 	<!-- popup that tells the user that the bedrock edition resourcepack is supposed to be used with geyser -->
 
-	<div class="bg-green-900 rounded-lg p-4 my-4">
+	<div class="docs-callout docs-callout-tip">
 		<div class="flex gap-4 items-start">
 			<img src={flame} alt="warning" />
 			<div id="popup">
-				Remember to use the resource pack generated for the Java Edition of Minecraft. If you want
-				to use it with Bedrock Edition you need to use <a
-					href="https://geysermc.org/"
-					class="text-blue-400">Geyser</a
-				> and download it to its resource pack directory!
+				Use the Java Edition resource pack for normal Java players. If you want to support Bedrock
+				Edition players, use <a href="https://geysermc.org/" class="text-blue-400">Geyser</a> and
+				install the separate Bedrock/Geyser resource pack (<code>.mcpack</code>) generated by the
+				WebUI or desktop app. See the
+				<a href="{base}/docs/other-plugin-info" class="text-blue-400"
+					>other plugin info documentation</a
+				> for Geyser setup details.
 			</div>
 		</div>
 	</div>

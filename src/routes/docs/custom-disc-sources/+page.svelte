@@ -10,8 +10,8 @@
 	<h2 class="text-4xl mb-4">Custom disc sources</h2>
 
 	<p>
-		Custom disc sources are used to add custom music discs to the plugin. A plugin can register it's
-		own custom disc source by doing the following:
+		Custom disc sources are used to add custom music discs to the plugin. A plugin can register its
+		own disc source by following these steps.
 	</p>
 
 	<p>First add the jext repository and dependency:</p>
@@ -68,15 +68,15 @@ dependencies {
 	/>
 
 	<p>
-		Now create a class that implements the DiscPlayingMethod interface, to define how you want to
-		play the discs.
+		Now create a class that implements the <code>DiscPlayingMethod</code> interface, to define how you
+		want to play the discs.
 	</p>
 
 	<TabbedCodeBlock
 		bind:currentTab={language}
 		tabs={['Java', 'Kotlin']}
 		tabsContents={[
-			`import com.spartacus04.jext.discs.discplaying.DiscPlayingMethod;
+			`import me.spartacus04.jext.discs.discplaying.DiscPlayingMethod;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -93,7 +93,7 @@ public class MyDiscPlayingMethod implements DiscPlayingMethod {
         // Your implementation here
     }
 }`,
-			`import com.spartacus04.jext.discs.discplaying.DiscPlayingMethod
+			`import me.spartacus04.jext.discs.discplaying.DiscPlayingMethod
 import org.bukkit.Location
 import org.bukkit.entity.Player
 
@@ -112,33 +112,38 @@ class MyDiscPlayingMethod : DiscPlayingMethod {
 	/>
 
 	<p>
-		Now, create a class that implements the DiscSource interface, to define how you want to load the
-		discs.
+		Now create a class that implements the <code>DiscSource</code> interface, to define how you want
+		to load the discs. <code>getDiscs</code> is a Kotlin suspend function, so Java implementations
+		must include the <code>Continuation</code> parameter and return
+		<code>Object</code>.
 	</p>
 
 	<TabbedCodeBlock
 		bind:currentTab={language}
 		tabs={['Java', 'Kotlin']}
 		tabsContents={[
-			`import com.spartacus04.jext.discs.sources.DiscSource;
-import com.spartacus04.jext.discs.Disc;
+			`import kotlin.coroutines.Continuation;
+import me.spartacus04.jext.Jext;
+import me.spartacus04.jext.discs.sources.DiscSource;
+import me.spartacus04.jext.discs.Disc;
 
 import java.util.List;
 
 public class MyDiscSource implements DiscSource {
     // Gets the discs.
     @Override
-    public List<Disc> getDiscs() {
+    public Object getDiscs(Jext plugin, Continuation<? super List<Disc>> continuation) {
         // Your implementation here
         return List.of();
     }
 }`,
-			`import com.spartacus04.jext.discs.sources.DiscSource
-import com.spartacus04.jext.discs.Disc
+			`import me.spartacus04.jext.Jext
+import me.spartacus04.jext.discs.sources.DiscSource
+import me.spartacus04.jext.discs.Disc
 
 class MyDiscSource : DiscSource {
     // Gets the discs.
-    override suspend fun getDiscs(): List<Disc> {
+    override suspend fun getDiscs(plugin: Jext): List<Disc> {
         // Your implementation here
         return emptyList()
     }
@@ -147,15 +152,15 @@ class MyDiscSource : DiscSource {
 	/>
 
 	<p>
-		Before playing the discs, you need to register a method to stop the discs playback. To do this,
-		create a class that implements the DiscStoppingMethod interface.
+		Before playing the discs, you need to register a method to stop the discs' playback. To do this,
+		create a class that implements the <code>DiscStoppingMethod</code> interface.
 	</p>
 
 	<TabbedCodeBlock
 		bind:currentTab={language}
 		tabs={['Java', 'Kotlin']}
 		tabsContents={[
-			`import com.spartacus04.jext.discs.discstopping.DiscStoppingMethod;
+			`import me.spartacus04.jext.discs.discstopping.DiscStoppingMethod;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -192,7 +197,7 @@ public class MyDiscStoppingMethod implements DiscStoppingMethod {
         // Your implementation here
     }
 }`,
-			`import com.spartacus04.jext.discs.discstopping.DiscStoppingMethod
+			`import me.spartacus04.jext.discs.discstopping.DiscStoppingMethod
 import org.bukkit.Location
 import org.bukkit.entity.Player
 
@@ -224,29 +229,39 @@ class MyDiscStoppingMethod : DiscStoppingMethod {
 	/>
 
 	<p>
-		Finally, you can register the custom disc source and disc stopping method by using the
-		DiscManager:
+		Finally, register the custom disc source and disc stopping method using the plugin's
+		<code>DiscManager</code> (<code>Jext.getDiscs()</code> in Java or <code>Jext.discs</code> in Kotlin).
+		Registering a disc source also triggers an asynchronous reload of the discs; the optional callback
+		runs after the reload finishes.
 	</p>
 
 	<TabbedCodeBlock
 		bind:currentTab={language}
 		tabs={['Java', 'Kotlin']}
 		tabsContents={[
-			`import com.spartacus04.jext.Jext;
+			`import me.spartacus04.jext.Jext;
+import me.spartacus04.jext.discs.sources.DiscSource;
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public class MyPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         try {
             Jext plug = (Jext) Bukkit.getPluginManager().getPlugin("JukeboxExtendedReborn");
-            plug.getDiscManager().registerDiscSource(new MyDiscSource(), () -> System.out.println("Discs reloaded"));
-            plug.getDiscManager().registerDiscStoppingMethod(new MyDiscStoppingMethod());
+            plug.getDiscs().registerDiscSource(
+                new DiscSource[] { new MyDiscSource() },
+                null
+            );
+            plug.getDiscs().registerDiscStoppingMethod(new MyDiscStoppingMethod());
         } catch (Exception e) {
             // Handle the case where the plugin is not found
         }
     }
 }`,
-			`import com.spartacus04.jext.Jext
+			`import me.spartacus04.jext.Jext
+import org.bukkit.Bukkit
+import org.bukkit.plugin.java.JavaPlugin
 
 class MyPlugin : JavaPlugin() {
     override fun onEnable() {

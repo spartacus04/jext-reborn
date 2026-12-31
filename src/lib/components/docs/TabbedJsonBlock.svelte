@@ -9,13 +9,16 @@
 	hljs.registerLanguage('json', json);
 </script>
 
-<div class="bg-[#1e1e1e] p-2 my-4 rounded-lg text-sm font-cascadia w-full text-white h-min">
-	<div class="flex justify-start space-x-2 border-b border-b-white">
+<div
+	class="my-4 overflow-hidden rounded-lg border border-[#343434] bg-[#181818] text-sm text-white"
+>
+	<div class="flex flex-wrap gap-1 border-b border-[#343434] bg-[#222] px-2 pt-2">
 		{#each tabs as tab}
 			<button
-				class="px-4 py-2 bg-[#2d2d2d] text-white rounded-t-lg {currentTab === tab
-					? 'bg-[#3d3d3d]'
-					: ''}"
+				type="button"
+				class="rounded-t-md px-3 py-1.5 text-xs font-medium transition-colors {currentTab === tab
+					? 'bg-[#2f2f2f] text-white'
+					: 'text-[#a3a3a3] hover:bg-[#292929] hover:text-white'}"
 				on:click={() => (currentTab = tab)}
 			>
 				{tab}
@@ -23,7 +26,8 @@
 		{/each}
 	</div>
 	{#key currentTab}
-		<pre><code class="language-{currentTab}"
+		<pre class="m-0 overflow-x-auto p-4 font-cascadia text-[13px] leading-relaxed"><code
+				class="language-{currentTab}"
 				>{@html hljs.highlight(tabsContents[tabs.indexOf(currentTab)], { language: 'json' })
 					.value}</code
 			></pre>
