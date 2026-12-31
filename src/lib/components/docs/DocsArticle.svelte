@@ -268,7 +268,8 @@
 		line-height: 1.65;
 	}
 
-	.docs-article :global(.docs-callout img) {
+	.docs-article :global(.docs-callout > img),
+	.docs-article :global(.docs-callout > div > img) {
 		flex: 0 0 auto;
 		width: 1.75rem;
 		height: 1.75rem;
