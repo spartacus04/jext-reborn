@@ -1,0 +1,9 @@
+/*
+ * Dokka's built-in logo styles read these variables in .library-name--link:before.
+ * Override them so the documentation header uses Jukebox Extended Reborn's icon.
+ */
+:root {
+    --dokka-logo-image-url: url('../images/icon.png');
+    --dokka-logo-height: 32px;
+    --dokka-logo-width: 32px;
+}

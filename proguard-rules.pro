@@ -1,36 +1,49 @@
--keep class !com.adierebel.**, !com.adierebel.** { *; }
--keepclasseswithmembers public class com.javafx.main.Main, org.eclipse.jdt.internal.jarinjarloader.*, com.adierebel.MainKt {
-    public static void main(java.lang.String[]);
+# The plugin entry point is loaded by Bukkit from plugin.yml.
+-keep class me.spartacus04.jext.Jext {
+    *;
+}
+-keep class me.spartacus04.jext.Jext$* {
+    *;
 }
 
--dontwarn net.minecraft.**
--dontwarn okio.**
--dontwarn okhttp3.**
--dontwarn retrofit2.**
--dontwarn org.apache.**
--dontwarn com.sun.**
--dontwarn com.j256.ormlite.**
--dontwarn com.google.protobuf.**
--dontwarn com.google.common.**
--dontwarn com.mysql.**
--dontwarn java.util.**
--dontwarn javax.imageio.**
--dontwarn javax.swing.plaf.**
--dontwarn javax.xml.**
--dontwarn java.sql.**
+# The Geyser extension entry point is loaded from extension.yml.
+-keep class me.spartacus04.jext.geyser.** {
+    *;
+}
 
--ignorewarnings
+# Commands are instantiated reflectively by Colosseum.
+-keep class me.spartacus04.jext.commands.** {
+    *;
+}
 
-# GSON
--keepattributes Signature
--keepattributes Signature
--keep class * extends com.google.gson.TypeAdapter
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
+# Config is serialized by Gson and inspected through ConfigField/SerializedName annotations.
+-keep class me.spartacus04.jext.config.** {
+    *;
+}
+
+# Event handlers are discovered through the @EventHandler annotation.
+-keep class me.spartacus04.jext.listeners.** {
+    *;
+}
 -keepclassmembers class * {
-  @com.google.gson.annotations.SerializedName <fields>;
+    @org.bukkit.event.EventHandler <methods>;
 }
--keepattributes *Annotation*,EventHandler
--keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
--keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+# Relocated libraries (Gson, Colosseum, Kotlin stdlib, bStats, NBTEditor) use reflection internally.
+-keep class me.spartacus04.jext.dependencies.** {
+    *;
+}
+
+# Optional Paper/Folia APIs referenced by Colosseum and bStats, absent from the Spigot API.
+-dontwarn net.minecraft.**
+-dontwarn io.papermc.paper.**
+-dontwarn me.spartacus04.jext.dependencies.colosseum.**
+-dontwarn me.spartacus04.jext.dependencies.errorprone.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+
+# Gson uses annotations and generic signatures at runtime.
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keepattributes *Annotation*
+-keepclassmembers class * {
+    @me.spartacus04.jext.dependencies.gson.annotations.SerializedName <fields>;
+}

@@ -186,7 +186,7 @@ tasks.runServer {
 
 dokka {
     pluginsConfiguration.html {
-        customStyleSheets.from(file("docsAssets/logo-styles.css"))
+        customStyleSheets.from(file("docsAssets/custom-logo.css"))
         customAssets.from(file("icon.png"))
         footerMessage =
             "Jukebox Extended Reborn is licensed under the <a href=\"https://github.com/spartacus04/jext-reborn/blob/master/LICENSE.MD\">MIT</a> License."
