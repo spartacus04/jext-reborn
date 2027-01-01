@@ -272,6 +272,27 @@ export const lootTables: Loottable[] = [
 		mode: 'weight',
 		group: 'archaeology/*',
 		defaultLoottableWeight: 8
+	},
+	{
+		displayName: 'Abandoned camp',
+		subtitle: 'Common',
+		img: 'loottable_icons/Abandoned_Camp.webp',
+		version: 97.1,
+		contents: [
+			'chests/abandoned_camp_common_chest',
+			'barrels/abandoned_camp_barrel'
+		],
+		mode: 'percentage',
+		group: 'chests/*',
+	},
+	{
+		displayName: 'Abandoned camp',
+		subtitle: 'Secret',
+		img: 'loottable_icons/Abandoned_Camp.webp',
+		version: 97.1,
+		contents: ['chests/abandoned_camp_secret_chest'],
+		mode: 'percentage',
+		group: 'chests/*',
 	}
 ];
 
