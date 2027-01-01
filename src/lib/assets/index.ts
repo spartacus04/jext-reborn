@@ -41,6 +41,7 @@ export { default as cog } from './cog.webp';
 export { default as external_link } from './external_link.svg';
 export { default as connectionless } from './earth-lock.svg';
 export { default as hand_helping } from './hand_helping.svg';
+export { default as github_icon } from './github_icon.svg';
 export { default as download } from './download.svg';
 export { default as modrinth } from './modrinth.svg';
 export { default as spigotmc } from './spigotmc.svg';

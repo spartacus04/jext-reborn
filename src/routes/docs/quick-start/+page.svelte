@@ -1,7 +1,15 @@
 <script lang="ts">
 	import DocsArticle from '$lib/components/docs/DocsArticle.svelte';
 	import { base } from '$app/paths';
-	import { spigotmc, modrinth, hangar, github, hand_helping, warning, flame } from '$lib/assets';
+	import {
+		spigotmc,
+		modrinth,
+		hangar,
+		hand_helping,
+		warning,
+		flame,
+		github_icon
+	} from '$lib/assets';
 </script>
 
 <DocsArticle title="QUICK START">
@@ -17,8 +25,13 @@
 			href="https://www.spigotmc.org/resources/jukebox-extended-reborn-add-custom-music-discs.103219/"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={spigotmc} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={spigotmc}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Spigot MC</span>
 		</a>
@@ -27,8 +40,13 @@
 			href="https://modrinth.com/plugin/jukebox-extended-reborn"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={modrinth} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={modrinth}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Modrinth</span>
 		</a>
@@ -37,8 +55,13 @@
 			href="https://hangar.papermc.io/spartacus04/JukeboxExtendedReborn"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={hangar} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={hangar}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Hangar</span>
 		</a>
@@ -47,8 +70,13 @@
 			href="https://github.com/spartacus04/jext-reborn/releases/latest"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={github} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={github_icon}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Github</span>
 		</a>
@@ -65,8 +93,13 @@
 			href="https://www.spigotmc.org/resources/packetevents-api.80279/"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={spigotmc} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={spigotmc}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Spigot MC</span>
 		</a>
@@ -75,8 +108,13 @@
 			href="https://modrinth.com/plugin/packetevents"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={modrinth} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={modrinth}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Modrinth</span>
 		</a>
@@ -85,8 +123,13 @@
 			href="https://github.com/retrooper/packetevents/releases/latest"
 			target="_blank"
 		>
-			<span class="h-[220px] aspect-square"
-				><img src={github} alt="github" srcset="" class="h-full w-full" /></span
+			<span class="aspect-square w-full max-w-[220px]"
+				><img
+					src={github_icon}
+					alt="github"
+					srcset=""
+					class="h-full w-full object-contain [image-rendering:auto]"
+				/></span
 			>
 			<span>Github</span>
 		</a>
@@ -122,8 +165,13 @@
 						href="https://www.spigotmc.org/resources/protocollib.1997/"
 						target="_blank"
 					>
-						<span class="h-[220px] aspect-square"
-							><img src={spigotmc} alt="github" srcset="" class="h-full w-full" /></span
+						<span class="aspect-square w-full max-w-[220px]"
+							><img
+								src={spigotmc}
+								alt="github"
+								srcset=""
+								class="h-full w-full object-contain [image-rendering:auto]"
+							/></span
 						>
 						<span>Spigot MC</span>
 					</a>
@@ -132,8 +180,13 @@
 						href="https://hangar.papermc.io/dmulloy2/ProtocolLib"
 						target="_blank"
 					>
-						<span class="h-[220px] aspect-square"
-							><img src={hangar} alt="github" srcset="" class="h-full w-full" /></span
+						<span class="aspect-square w-full max-w-[220px]"
+							><img
+								src={hangar}
+								alt="github"
+								srcset=""
+								class="h-full w-full object-contain [image-rendering:auto]"
+							/></span
 						>
 						<span>Hangar</span>
 					</a>
@@ -142,8 +195,13 @@
 						href="https://github.com/dmulloy2/ProtocolLib/releases/latest"
 						target="_blank"
 					>
-						<span class="h-[220px] aspect-square"
-							><img src={github} alt="github" srcset="" class="h-full w-full" /></span
+						<span class="aspect-square w-full max-w-[220px]"
+							><img
+								src={github_icon}
+								alt="github"
+								srcset=""
+								class="h-full w-full object-contain [image-rendering:auto]"
+							/></span
 						>
 						<span>Github</span>
 					</a>
