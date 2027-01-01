@@ -40,7 +40,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:26.4.1-R0.1-SNAPSHOT")
     compileOnly("com.github.retrooper:packetevents-spigot:2.15.1")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.3")
     compileOnly("org.scala-lang:scala-library:3.10.1")
@@ -53,7 +53,7 @@ dependencies {
     }
 
     implementation("org.bstats:bstats-bukkit:3.2.1")
-    implementation("io.github.bananapuncher714:nbteditor:8.0.3")
+    implementation("io.github.bananapuncher714:nbteditor:8.0.4")
     implementation("com.github.spartacus04:colosseum:1.2.12")
 
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
