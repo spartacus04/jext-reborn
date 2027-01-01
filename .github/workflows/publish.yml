@@ -4,62 +4,49 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.ref_name }}
+      jextVersion: ${{ github.ref_name }}
+
     steps:
-      # Setup
       - uses: actions/checkout@v7
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v6
+      - uses: actions/setup-java@v6
         with:
           java-version: 25
           distribution: temurin
           java-package: jdk+jmods
 
-      - name: Cache Gradle dependencies
-        uses: actions/cache@v6
+      - uses: gradle/actions/setup-gradle@v6
         with:
-          path: ~/.gradle/caches
-          key: ${{ runner.OS }}-gradle-${{ hashFiles('**/*.gradle') }}
-          restore-keys: |
-            ${{ runner.OS }}-gradle-
+          cache-provider: basic
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-        # Attach output to release
-      - name: Get artifact version
-        id: get_version
-        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
-
-        # Build and publish
       - name: Build with Gradle
         run: ./gradlew proguardJar
-        env:
-          jextVersion: ${{ env.VERSION }}
 
       - name: Publish to Modrinth
         run: ./gradlew modrinth
         env:
           modrinthApiKey: ${{ secrets.MODRINTH_TOKEN }}
           modrinthChangelog: ${{ github.event.release.body }}
-          jextVersion: ${{ env.VERSION }}
 
       - name: Sync Modrinth body
         run: ./gradlew modrinthSyncBody
         env:
           modrinthApiKey: ${{ secrets.MODRINTH_TOKEN }}
           modrinthChangelog: ${{ github.event.release.body }}
-          jextVersion: ${{ env.VERSION }}
 
       - name: Publish to Hangar
         run: ./gradlew publishPluginPublicationToHangar
         env:
           hangarApiKey: ${{ secrets.HANGAR_TOKEN }}
           hangarChangelog: ${{ github.event.release.body }}
-          jextVersion: ${{ env.VERSION }}
 
       - name: Attach artifact to release
         run: gh release upload "${VERSION}" "./build/libs/JEXT-Reborn_${VERSION}.jar" --clobber
