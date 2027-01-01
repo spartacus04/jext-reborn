@@ -34,22 +34,54 @@ const getRustDependencies = () => {
 
     const cargoRegistryPath = `${userPath}/.cargo/registry/src`
 
-    if (!fs.existsSync(cargoRegistryPath)) {
+    if (!userPath || !fs.existsSync(cargoRegistryPath)) {
         return []
     }
 
-    const registry = fs.readdirSync(cargoRegistryPath)[0]
+    const registries = fs.readdirSync(cargoRegistryPath).filter((registry: string) =>
+        fs.statSync(`${cargoRegistryPath}/${registry}`).isDirectory()
+    )
+
+    if (registries.length === 0) {
+        return []
+    }
 
     const rustDependencies = []
 
     for (const key in dependencies) {
         const version = typeof dependencies[key] === 'string' ? dependencies[key] : dependencies[key].version
 
-        const dependencyPath = fs.readdirSync(`${cargoRegistryPath}/${registry}`).filter((file: string) => file.includes(`${key}-${version}`))[0]!
+        let registry: string | undefined
+        let dependencyPath: string | undefined
 
-        const licenseFiles = fs.readdirSync(`${cargoRegistryPath}/${registry}/${dependencyPath}`).filter((file: string) => file.match(/license/i))
+        for (const candidateRegistry of registries) {
+            const registryPath = `${cargoRegistryPath}/${candidateRegistry}`
 
-        const license = licenseFiles.map((file: string) => fs.readFileSync(`${cargoRegistryPath}/${registry}/${dependencyPath}/${file}`, 'utf8')).join('\n---\n')
+            const match = fs.readdirSync(registryPath).find((file: string) =>
+                file.startsWith(`${key}-${version}`)
+            )
+
+            if (match) {
+                registry = candidateRegistry
+                dependencyPath = match
+                break
+            }
+        }
+
+        if (!registry || !dependencyPath) {
+            rustDependencies.push({
+                name: key,
+                version,
+                license: 'Unknown',
+            })
+            continue
+        }
+
+        const dependencyDir = `${cargoRegistryPath}/${registry}/${dependencyPath}`
+
+        const licenseFiles = fs.readdirSync(dependencyDir).filter((file: string) => file.match(/license/i))
+
+        const license = licenseFiles.map((file: string) => fs.readFileSync(`${dependencyDir}/${file}`, 'utf8')).join('\n---\n')
 
         rustDependencies.push({
             name: key,
