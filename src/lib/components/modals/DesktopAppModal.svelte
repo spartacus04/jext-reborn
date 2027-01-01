@@ -94,7 +94,7 @@
 	onMount(async () => {
 		try {
 			const runsResponse = await fetch(
-				'https://api.github.com/repos/spartacus04/jext-reborn/actions/workflows/build-tauri.yml/runs?status=completed&per_page=10'
+				'https://api.github.com/repos/spartacus04/jext-reborn/actions/workflows/build-website.yml/runs?branch=gh-pages&status=completed&per_page=10'
 			);
 			if (!runsResponse.ok) throw new Error(`GitHub returned status ${runsResponse.status}`);
 
@@ -116,7 +116,7 @@
 
 			const artifactList = (await artifactsResponse.json()) as { artifacts: Artifact[] };
 			artifacts = artifactList.artifacts
-				.filter((artifact) => !artifact.expired)
+				.filter((artifact) => !artifact.expired && getPlatform(artifact.name) !== 'unknown')
 				.sort((a, b) => {
 					const platformDifference =
 						platformOrder(getPlatform(a.name)) - platformOrder(getPlatform(b.name));
