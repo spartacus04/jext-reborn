@@ -1,0 +1,129 @@
+name: Republish Tauri
+
+on:
+  schedule:
+    - cron: '00 00 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  republish-tauri:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Find previous Tauri artifacts
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          PREVIOUS_RUN=$(gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            | jq -rs --argjson run "$RUN_ID" '
+                [.[].artifacts[]
+                  | select(.expired == false)
+                  | select(.workflow_run.id != $run)
+                  | select(.name | test("\\.(dmg|deb|rpm|AppImage|msi|exe)$"))]
+                | group_by(.workflow_run.id)
+                | map({run_id: .[0].workflow_run.id, created_at: .[0].created_at, count: length})
+                | map(select(.count >= 7))
+                | sort_by(.created_at) | reverse
+                | .[0].run_id // empty
+              ')
+          if [ -z "$PREVIOUS_RUN" ]; then
+            echo "No previous Tauri artifacts found" >&2
+            exit 1
+          fi
+          echo "run-id=$PREVIOUS_RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Download previous Tauri artifacts
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ steps.previous.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: artifacts
+          merge-multiple: true
+
+      # Re-upload the existing bundles to refresh their retention without rebuilding.
+      - name: Upload macOS arm64 .dmg
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*aarch64*.dmg
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+      - name: Upload macOS Intel .dmg
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*x86_64*.dmg
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*.deb
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+      - name: Upload .rpm
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*.rpm
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+      - name: Upload .AppImage
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*.AppImage
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+      - name: Upload .msi
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*.msi
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+      - name: Upload .exe
+        uses: actions/upload-artifact@v7
+        with:
+          path: artifacts/*.exe
+          archive: false
+          retention-days: 9
+          if-no-files-found: error
+
+  cleanup-old-artifacts:
+    needs: republish-tauri
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Delete artifacts from previous runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            | jq -r --argjson run "$RUN_ID" '
+                .artifacts[]
+                | select(.workflow_run.id != $run)
+                | select(.name | test("\\.(dmg|deb|rpm|AppImage|msi|exe)$"))
+                | .id' \
+            | xargs -r -I{} gh api -X DELETE "repos/$REPO/actions/artifacts/{}"
