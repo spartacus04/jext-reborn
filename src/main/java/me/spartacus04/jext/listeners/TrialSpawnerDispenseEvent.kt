@@ -52,11 +52,11 @@ internal class TrialSpawnerDispenseEvent(val plugin: Jext) : ColosseumListener(p
         if(random >= lootTableItems) {
             var remainingChance = random - lootTableItems
 
-            for(item in items) {
-                remainingChance -= item.chance
+            for((val chance, val stack) in items) {
+                remainingChance -= chance
 
                 if(remainingChance < 0) {
-                    e.dispensedLoot[0] = item.stack.apply {
+                    e.dispensedLoot[0] = stack.apply {
                         if(this.type.isRecordFragment) {
                             this.amount = if(plugin.config.DISC_LIMIT.containsKey(lootTable)) plugin.config.DISC_LIMIT[lootTable]!!
                             else if(plugin.config.DISC_LIMIT.containsKey("chests/*")) plugin.config.DISC_LIMIT["chests/*"]!!

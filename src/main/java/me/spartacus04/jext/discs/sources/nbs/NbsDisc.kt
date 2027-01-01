@@ -75,12 +75,12 @@ internal data class NbsDisc(
             ) else null,
             DISC_NAMESPACE,
             if(AUTHOR.isNotEmpty()) {
-                INSTANCE.i18nManager!![Bukkit.getConsoleSender(), "disc-name",
+                INSTANCE.i18nManager[Bukkit.getConsoleSender(), "disc-name",
                     "author" to AUTHOR,
                     "title" to TITLE
                 ]!!
             } else {
-                INSTANCE.i18nManager!![Bukkit.getConsoleSender(), "disc-name-simple",
+                INSTANCE.i18nManager[Bukkit.getConsoleSender(), "disc-name-simple",
                     "title" to TITLE
                 ]!!
             },

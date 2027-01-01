@@ -9,7 +9,7 @@ internal class GriefPreventionPermissionIntegration : PermissionIntegration {
     override val id = "griefprevention"
 
     init {
-        ClaimPermission.Access
+        val _ = ClaimPermission.Access
     }
 
     override fun hasJukeboxAccess(player: Player, block: Block): Boolean = canInteract(player, block, ClaimPermission.Inventory)

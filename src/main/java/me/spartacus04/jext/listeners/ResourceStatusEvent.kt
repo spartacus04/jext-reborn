@@ -15,13 +15,13 @@ internal class ResourceStatusEvent(val plugin: Jext) : ColosseumListener(plugin)
 
             when(status) {
                 PlayerResourcePackStatusEvent.Status.DECLINED -> {
-                    return@runTaskLater e.player.kickPlayer(plugin.i18nManager!![
+                    return@runTaskLater e.player.kickPlayer(plugin.i18nManager[
                         e.player,
                         "resource-pack-decline-kick-message"
                     ])
                 }
                 PlayerResourcePackStatusEvent.Status.FAILED_DOWNLOAD -> {
-                    return@runTaskLater e.player.kickPlayer(plugin.i18nManager!![
+                    return@runTaskLater e.player.kickPlayer(plugin.i18nManager[
                         e.player,
                         "failed-download-kick-message"
                     ])

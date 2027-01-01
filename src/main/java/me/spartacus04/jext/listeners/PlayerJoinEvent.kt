@@ -33,7 +33,7 @@ internal class PlayerJoinEvent(val plugin: Jext) : ColosseumListener(plugin) {
             }
         }
 
-        if(!plugin.i18nManager!!.hasLanguage(playerJoinEvent.player.locale)) {
+        if(!plugin.i18nManager.hasLanguage(playerJoinEvent.player.locale)) {
             player.sendInfo(plugin, CROWDIN_MESSAGE)
             player.sendUrl(plugin, CROWDIN_LINK)
         }

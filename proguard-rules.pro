@@ -1,5 +1,8 @@
--dontoptimize
--dontobfuscate
+# Keep all class and member names readable (instead of -dontobfuscate,
+# which also prevents ProGuard from stripping debug attributes).
+-keepnames class ** {
+    *;
+}
 
 # The plugin entry point is loaded by Bukkit from plugin.yml.
 -keep class me.spartacus04.jext.Jext {

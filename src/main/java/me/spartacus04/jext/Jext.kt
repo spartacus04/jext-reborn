@@ -3,6 +3,7 @@ package me.spartacus04.jext
 import com.github.retrooper.packetevents.PacketEvents
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder
 import me.spartacus04.colosseum.ColosseumPlugin
+import me.spartacus04.colosseum.utils.main.PluginMain
 import me.spartacus04.jext.commands.AdminGuiCommand
 import me.spartacus04.jext.commands.DiscCommand
 import me.spartacus04.jext.commands.DiscGiveCommand
@@ -74,6 +75,13 @@ class Jext : ColosseumPlugin() {
         colosseumLogger.warn(DISABLED_MESSAGE)
     }
 
+    override val i18n = i18nBuilder {
+        this.loadInternalLanguageDirectory("langs")
+        this.loadExternalLanguageFiles(dataFolder.resolve("langs.json"), "custom", "en_us")
+        this.setDefaultLocale("en_us")
+        this.setLanguagesToLower(true)
+    }
+
     private fun load() {
         INSTANCE = this
         config = ConfigFactory.createConfigObject(this)
@@ -89,13 +97,6 @@ class Jext : ColosseumPlugin() {
 
         webServer = JextWebServer(this)
         geyserManager = GeyserManager(this)
-
-        buildI18nManager {
-            this.loadInternalLanguageDirectory("langs")
-            this.loadExternalLanguageFiles(dataFolder.resolve("langs.json"), "custom", "en_us")
-            this.setDefaultLocale("en_us")
-            this.setLanguagesToLower(true)
-        }
 
         discs.registerDiscSource(FileSource(), NbsSource()) {
             integrations.reloadDefaultIntegrations()
@@ -170,6 +171,8 @@ class Jext : ColosseumPlugin() {
     internal lateinit var webServer: JextWebServer
 
     internal lateinit var geyserManager: GeyserManager
+    
+    val mainclass = PluginMain::class.java
 
     companion object {
         lateinit var INSTANCE: Jext

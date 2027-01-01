@@ -11,9 +11,9 @@ internal class ScrollDownItem(val horizontal: Boolean, scrollAmount: Int, privat
         val item = ItemStack(Material.RED_STAINED_GLASS_PANE)
 
         item.itemMeta = item.itemMeta!!.apply {
-            this.setDisplayName(plugin.i18nManager!![player, if(horizontal) "scroll-right" else "scroll-down"]!!)
+            this.setDisplayName(plugin.i18nManager[player, if(horizontal) "scroll-right" else "scroll-down"])
             if(!gui.canScroll(inventoryId, scrollAmount)) {
-                lore = listOf(plugin.i18nManager!![player, "cant-scroll-further"]!!)
+                lore = listOf(plugin.i18nManager[player, "cant-scroll-further"]!!)
             }
         }
 

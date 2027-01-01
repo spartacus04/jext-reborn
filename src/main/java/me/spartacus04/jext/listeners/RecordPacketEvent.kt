@@ -42,7 +42,7 @@ internal class RecordPacketEvent(val plugin: ColosseumPlugin) : ColosseumPacketL
     private fun actionBarDisplay(player: Player, disc: Disc) {
         player.spigot().sendMessage(
             ChatMessageType.ACTION_BAR,
-            TextComponent(plugin.i18nManager!![player, "now-playing",
+            TextComponent(plugin.i18nManager[player, "now-playing",
                 "name" to disc.displayName
             ])
         )

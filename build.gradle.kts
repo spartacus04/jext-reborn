@@ -54,7 +54,7 @@ dependencies {
 
     implementation("org.bstats:bstats-bukkit:3.2.1")
     implementation("io.github.bananapuncher714:nbteditor:8.0.4")
-    implementation("com.github.spartacus04:colosseum:1.2.12")
+    implementation("com.github.spartacus04:colosseum:1.2.13")
 
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
@@ -88,6 +88,8 @@ tasks {
         exclude("ScopeJVMKt.class")
         exclude("DebugProbesKt.bin")
         exclude("META-INF/**")
+
+        mainClass.set("${dependencyPackage}.colosseum.utils.main.PluginMain")
 
         minimize()
     }

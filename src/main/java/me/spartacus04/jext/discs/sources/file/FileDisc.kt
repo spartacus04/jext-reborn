@@ -59,12 +59,12 @@ internal data class FileDisc(
             ) else null,
             DISC_NAMESPACE,
             if(AUTHOR.isNotEmpty()) {
-                plugin.i18nManager!![Bukkit.getConsoleSender(), "disc-name",
+                plugin.i18nManager[Bukkit.getConsoleSender(), "disc-name",
                     "author" to AUTHOR,
                     "title" to TITLE
                 ]!!
             } else {
-                plugin.i18nManager!![Bukkit.getConsoleSender(), "disc-name-simple",
+                plugin.i18nManager[Bukkit.getConsoleSender(), "disc-name-simple",
                     "title" to TITLE
                 ]!!
             },

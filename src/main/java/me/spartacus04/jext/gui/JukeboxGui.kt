@@ -213,7 +213,7 @@ internal class JukeboxGui(size: Int, val id: String, val plugin: Jext) : Virtual
         fun buildAndOpen(player: Player, inv: JukeboxGui, plugin: Jext): Gui {
             return Gui.buildAndOpen(plugin) {
                 setTitle(
-                    plugin.i18nManager!![player, "jukebox"]!!
+                    plugin.i18nManager[player, "jukebox"]!!
                 )
                 setJextStructure(
                     player,
@@ -222,7 +222,6 @@ internal class JukeboxGui(size: Int, val id: String, val plugin: Jext) : Virtual
             }
         }
 
-        @Suppress("MemberVisibilityCanBePrivate")
         /**
          * The function `getInv` returns a `JukeboxGui` object based on the given `id`, creating a new one if it
          * doesn't exist in the `inventories` map.
@@ -230,6 +229,7 @@ internal class JukeboxGui(size: Int, val id: String, val plugin: Jext) : Virtual
          * @param id The `id` parameter is a string that represents the identifier of a virtual inventory.
          * @return The function `getInv` returns a `JukeboxGui` object.
          */
+        @Suppress("MemberVisibilityCanBePrivate")
         fun getInv(id: String): JukeboxGui {
             if(inventories.containsKey(id)) {
                 return inventories[id]!!

@@ -11,9 +11,9 @@ internal class PreviousPageItem(scrollAmount: Int, private val player: Player, p
         val item = ItemStack(Material.RED_STAINED_GLASS_PANE)
 
         item.itemMeta = item.itemMeta!!.apply {
-            this.setDisplayName(plugin.i18nManager!![player, "prev-page"]!!)
+            this.setDisplayName(plugin.i18nManager[player, "prev-page"])
             if(!gui.canScroll(inventoryId, scrollAmount)) {
-                lore = listOf(plugin.i18nManager!![player, "no-page"]!!)
+                lore = listOf(plugin.i18nManager[player, "no-page"]!!)
             }
         }
 

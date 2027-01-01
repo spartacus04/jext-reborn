@@ -23,7 +23,7 @@ internal class AdminGui private constructor(size: Int, items: Array<ItemStack?>,
 
             return Gui.buildAndOpen(plugin) {
                 setTitle(
-                    plugin.i18nManager!![player, "jukebox"]!!
+                    plugin.i18nManager[player, "jukebox"]!!
                 )
                 setJextStructure(
                     player,
