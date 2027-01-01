@@ -61,6 +61,7 @@ object DiscUtils {
             ItemFlag.valueOf("HIDE_POTION_EFFECTS")
         )
 
+        @Suppress("DEPRECATION")
         meta.setCustomModelData(modelData)
 
         if (INSTANCE.config.DISC_MODIFY_ITEM_NAME)

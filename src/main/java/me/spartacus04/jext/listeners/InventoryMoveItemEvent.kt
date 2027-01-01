@@ -15,7 +15,7 @@ import org.bukkit.event.inventory.InventoryType
 internal class InventoryMoveItemEvent(val plugin: Jext) : ColosseumListener(plugin) {
     override fun register() {
         try {
-            InventoryType.JUKEBOX
+            val _ = InventoryType.JUKEBOX
             super.register()
         } catch (_: NoSuchFieldError) {
             plugin.colosseumLogger.warn(VULNERABLE_MESSAGE)
@@ -26,6 +26,8 @@ internal class InventoryMoveItemEvent(val plugin: Jext) : ColosseumListener(plug
     @EventHandler
     fun inventoryMoveItemEvent(e: InventoryMoveItemEvent) {
         if(e.isCancelled) return
+
+        plugin.colosseumLogger.debug("InventoryMoveItemEvent: ${e.source.type} -> ${e.destination.type} | ${e.item.type} | ${e.item.amount}")
 
         when(plugin.config.JUKEBOX_BEHAVIOUR) {
             FieldJukeboxBehaviour.VANILLA -> {

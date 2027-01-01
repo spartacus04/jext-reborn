@@ -1,3 +1,6 @@
+-dontoptimize
+-dontobfuscate
+
 # The plugin entry point is loaded by Bukkit from plugin.yml.
 -keep class me.spartacus04.jext.Jext {
     *;
@@ -44,6 +47,17 @@
 # Gson uses annotations and generic signatures at runtime.
 -keepattributes Signature,InnerClasses,EnclosingMethod
 -keepattributes *Annotation*
+
+# Gson discovers fields reflectively, so keep serialized model classes and their fields.
+-keep class me.spartacus04.jext.gui.JukeboxEntry {
+    *;
+}
+-keep class me.spartacus04.jext.discs.sources.file.FileDisc {
+    *;
+}
+-keep class me.spartacus04.jext.discs.sources.nbs.NbsDisc {
+    *;
+}
 -keepclassmembers class * {
     @me.spartacus04.jext.dependencies.gson.annotations.SerializedName <fields>;
 }
