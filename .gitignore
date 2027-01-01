@@ -83,3 +83,7 @@ nb-configuration.xml
 
 # Server
 run/
+
+# Others
+node_modules/
+.svelte-kit/

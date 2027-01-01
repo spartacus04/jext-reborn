@@ -156,6 +156,18 @@
           "type": "integer",
           "description": "The maximum amount of discs that can be found in a Trial Chambers chest."
         },
+        "chests/abandoned_camp_common_chest": {
+          "type": "integer",
+          "description": "The maximum amount of discs that can be found in an Abandoned Camp Common Chest."
+        },
+        "chests/abandoned_camp_secret_chest": {
+          "type": "integer",
+          "description": "The maximum amount of discs that can be found in an Abandoned Camp Secret Chest."
+        },
+        "barrels/abandoned_camp_barrel": {
+          "type": "integer",
+          "description": "The maximum amount of discs that can be found in an Abandoned Camp Barrel."
+        },
         "chests/*": {
           "type": "integer",
           "description": "The maximum amount of discs that can be found in any other chest."
